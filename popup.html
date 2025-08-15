@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify JSON Exporter</title>
+  <style>
+    body {
+      width: 400px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+    }
+
+    h2 {
+      margin: 0 0 20px 0;
+      color: #1db954;
+      text-align: center;
+    }
+
+    .section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+
+    .section h3 {
+      margin: 0 0 15px 0;
+      color: #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 6px;
+      background: #1db954;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background: #1ed760;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin: 10px 0;
+      padding: 10px;
+      background: #e8f5e8;
+      border-radius: 4px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .error {
+      background: #ffeaea;
+      color: #d63384;
+    }
+
+    .track-list {
+      max-height: 250px;
+      overflow-y: auto;
+      margin-top: 15px;
+    }
+
+    .track {
+      padding: 8px 10px;
+      margin: 3px 0;
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .track-info {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .track-number {
+      color: #666;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #1db954;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .info-text {
+      font-size: 12px;
+      color: #666;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>🎵 Spotify JSON Exporter</h2>
+
+  <div id="spotify-section" class="section">
+    <h3>Spotify プレイリスト取得</h3>
+    <button id="get-spotify">現在のプレイリストを取得</button>
+    <button id="add-tracks" style="display:none;">追加取得（スクロール後）</button>
+    <div id="spotify-status" class="status" style="display:none;"></div>
+  </div>
+
+  <div id="export-section" class="section" style="display:none;">
+    <h3>エクスポート</h3>
+    <button id="export-json">JSONをダウンロード</button>
+    <button id="copy-json">JSONをクリップボードにコピー</button>
+    <div id="track-list" class="track-list"></div>
+  </div>
+
+  <div id="main-status" class="status" style="display:none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

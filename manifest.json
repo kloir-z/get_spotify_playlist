@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Spotify Playlist to JSON",
+  "version": "1.0",
+  "description": "Extract Spotify playlist tracks as JSON",
+  "permissions": ["storage", "tabs", "activeTab", "scripting"],
+  "host_permissions": ["https://open.spotify.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Spotify JSON Exporter"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["spotify-content.js"]
+    }
+  ]
+}
